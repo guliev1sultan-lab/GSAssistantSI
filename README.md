@@ -7,7 +7,7 @@ A beautiful desktop window around Claude Code: chat, code, live workspace and a 
 
 [**⬇ Download for Windows**](https://github.com/guliev1sultan-lab/GSAssistantSI/releases/latest) &nbsp;·&nbsp; [Website](https://gssiai.com) &nbsp;·&nbsp; English · Русский · Українська · Türkçe
 
-![GSAssistantSI main window](docs/main-window.png)
+![The new GSAssistantSI interface: live computer panel, model pyramid, music player](docs/new-interface.webp)
 
 </div>
 
@@ -28,6 +28,8 @@ A beautiful desktop window around Claude Code: chat, code, live workspace and a 
 - **Computer panel, model pyramid, music.** Live CPU, GPU, memory and internet numbers, a pyramid of all your AI models, and a small player for your own music.
 - **Shows your limits:** session and weekly Claude usage, updated after every reply.
 - **4 languages:** English, Русский, Українська, Türkçe — chosen on first start, changeable any time with the 🌐 button.
+
+![GSAssistantSI main window](docs/main-window.png)
 
 <p align="center">
   <img src="docs/demo-site-in-chat.jpg" width="49%" alt="A website shown right in the chat, phone view">
