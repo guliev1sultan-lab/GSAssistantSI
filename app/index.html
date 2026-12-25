@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: si-art:; media-src si-art:; frame-src si-art:">
+<title>GSAssistantSI</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="premium.css">
+<link rel="stylesheet" href="pult.css">
+<link rel="stylesheet" href="pyramid.css">
+</head>
+<body>
+<div class="scan"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="og-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE3A6"/><stop offset=".5" stop-color="#F2B34C"/><stop offset="1" stop-color="#B9792A"/></linearGradient>
+<linearGradient id="og-tail" gradientUnits="userSpaceOnUse" x1="85" y1="104" x2="200" y2="50"><stop offset="0" stop-color="#F2B34C" stop-opacity="0"/><stop offset="1" stop-color="#FBE3A6"/></linearGradient>
+<linearGradient id="og-tail-s" gradientUnits="userSpaceOnUse" x1="16.3" y1="21.7" x2="50" y2="6"><stop offset="0" stop-color="#F2B34C" stop-opacity="0"/><stop offset="1" stop-color="#E0A23A"/></linearGradient>
+<filter id="og-glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs></svg>
+<div id="boot">
+  <svg class="oboot" viewBox="0 0 400 400" aria-hidden="true">
+    <circle cx="200" cy="200" r="168" fill="none" stroke="#F6F4EE" stroke-opacity=".14"/>
+    <circle cx="200" cy="200" r="150" fill="none" stroke="url(#og-gold)" stroke-width="3"/>
+    <circle cx="200" cy="200" r="138" fill="none" stroke="#F6F4EE" stroke-opacity=".1"/>
+    <text x="200" y="220" text-anchor="middle" font-size="84" font-family="Georgia, serif" font-weight="700" fill="#F6F4EE">G<tspan fill="url(#og-gold)">SS</tspan>I</text>
+    <text x="203" y="268" text-anchor="middle" font-size="13" letter-spacing="4" fill="#F6F4EE" fill-opacity=".75">ASSISTANT</text>
+    <g class="orb"><path d="M85.1,103.6 A150,150 0 0 1 200,50" fill="none" stroke="url(#og-tail)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="200" cy="50" r="13" fill="#F2B34C" opacity=".55" filter="url(#og-glow)"/><circle cx="200" cy="50" r="6.5" fill="#FFF3D1"/></g>
+    <g class="orb"><circle cx="200" cy="350" r="4" fill="#5B8DFF"/></g>
+  </svg>
+  <pre id="bootText"></pre>
+</div>
+<div id="perm" hidden>
+  <div class="permbox">
+    <div class="permhead"><span class="permlbl">CLAUDE СПРАШИВАЕТ РАЗРЕШЕНИЕ</span><span id="permQueue"></span></div>
+    <h1 id="permTitle">Выполнить команду?</h1>
+    <p id="permWhy"></p>
+    <pre id="permWhat"></pre>
+    <div class="permbtns">
+      <button id="permYes" type="button" class="yes">Разрешить <kbd>Enter</kbd></button>
+      <button id="permAlways" type="button">Разрешать в этом чате</button>
+      <button id="permNo" type="button" class="no">Запретить <kbd>Esc</kbd></button>
+    </div>
+  </div>
+</div>
+<div id="keys" hidden>
+  <div class="authbox keysbox">
+    <h1>Ключи онлайн-помощников</h1>
+    <p class="small">Ключ — как пароль. Вставляйте его только сюда, не в чат. Он хранится только на этом компьютере в зашифрованном виде. Если сайт просит карту или оплату — не соглашайтесь. Пустые поля + «Сохранить» — убрать ключ.</p>
+    <div class="keyrow" data-service="groq"><b>Groq <i></i></b><button type="button" class="get">Где взять ↗</button>
+      <input type="password" data-field="key" placeholder="ключ Groq" autocomplete="off" spellcheck="false"><button type="button" class="save">Сохранить</button></div>
+    <div class="keyrow" data-service="cloudflare"><b>Cloudflare <i></i></b><button type="button" class="get">Где взять ↗</button>
+      <input type="text" data-field="account" placeholder="Account ID" autocomplete="off" spellcheck="false">
+      <input type="password" data-field="key" placeholder="API Token (Workers AI)" autocomplete="off" spellcheck="false"><button type="button" class="save">Сохранить</button></div>
+    <div class="keyrow" data-service="gemini"><b>Google Gemini <i></i></b><button type="button" class="get">Где взять ↗</button>
+      <input type="password" data-field="key" placeholder="ключ Gemini" autocomplete="off" spellcheck="false"><button type="button" class="save">Сохранить</button></div>
+    <div class="keyrow" data-service="telegram"><b>✈️ Telegram-бот <i></i></b><button type="button" class="get">Где взять ↗</button>
+      <input type="password" data-field="key" placeholder="токен бота от @BotFather" autocomplete="off" spellcheck="false"><button type="button" class="save">Сохранить</button></div>
+    <p class="small" id="keysMsg"></p>
+    <div class="authrow"><button id="keysClose" type="button">Закрыть</button></div>
+  </div>
+</div>
+<div id="donate" hidden>
+  <div class="authbox">
+    <h1>☕ Поддержать создателя</h1>
+    <p class="small">Программа бесплатная. Если она вам помогла — можно поддержать автора криптовалютой. Это по желанию.</p>
+    <p class="small"><b>Монета:</b> USDT &nbsp; · &nbsp; <b>Сеть:</b> BNB Smart Chain (BEP20)</p>
+    <p class="small" style="color:#ff8a6a"><b>Важно:</b> отправляйте только <b>USDT в сети BEP20</b> — иначе деньги потеряются.</p>
+    <div class="keyrow"><input id="donateAddr" type="text" readonly value="0x6158253d2d8a00c463d90a9d6e13a2c86370ec64" spellcheck="false"><button type="button" id="donateCopy" class="save">Копировать</button></div>
+    <p class="small" id="donateMsg"></p>
+    <p class="small">Спасибо! Сделано <b>GSSI</b> · <a href="#" id="donateSite">gssiai.com</a></p>
+    <div class="authrow"><button id="donateClose" type="button">Закрыть</button></div>
+  </div>
+</div>
+<div id="auth" hidden>
+  <div class="authbox">
+    <h1>Вход в Claude</h1>
+    <p>Один раз нужно войти в ваш аккаунт Claude, чтобы программа могла с ним говорить.</p>
+    <ol>
+      <li>Нажмите <b>«Открыть вход»</b> — откроется браузер. Войдите и нажмите «Authorize».</li>
+      <li>Если браузер покажет код — нажмите там «Copy», вставьте код в поле ниже и нажмите «Войти».</li>
+    </ol>
+    <div class="authrow"><button id="authOpen" type="button">Открыть вход</button><span id="authMsg"></span></div>
+    <div class="authrow"><input id="authCode" type="text" placeholder="Вставьте код сюда (Ctrl+V)" autocomplete="off" spellcheck="false"><button id="authSend" type="button">Войти</button></div>
+    <p class="small" id="authLink"></p>
+  </div>
+</div>
+
+<div class="app">
+  <header>
+    <div class="logo"><svg class="omark" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="44" fill="none" stroke="url(#og-gold)" stroke-width="3"/>
+      <text x="50" y="59.5" text-anchor="middle" font-size="27" font-family="Georgia, serif" font-weight="700" fill="#F6F4EE">G<tspan fill="url(#og-gold)">SS</tspan>I</text>
+      <g class="orb"><path d="M16.3,21.7 A44,44 0 0 1 50,6" fill="none" stroke="url(#og-tail-s)" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="6" r="4.5" fill="#E0A23A"/></g>
+      <g class="orb"><circle cx="50" cy="94" r="2.6" fill="#2F6DF6"/></g>
+    </svg><span class="lname"><span>GS<b>ASSISTANT</b>SI</span><small>AI COMMAND CENTER</small></span></div>
+    <div class="status">
+      <span><i class="dot" id="dot"></i><span id="stLink">Claude</span></span>
+      <span id="stNow">сейчас: <b>ждёт сообщение</b></span>
+      <span>тема: <b id="stTopic">—</b></span>
+      <span>папка: <b id="stCwd">—</b></span>
+    </div>
+    <div class="ctrl">
+      <a id="madeBy" class="madeby" href="#" title="Открыть сайт gssiai.com">Сделано <b>GSSI</b> · gssiai.com</a>
+      <label class="toggle allowall" title="Галочка стоит — GSAssistantSI делает обычную работу сам (команды, файлы, интернет), без окна «Разрешить?». Опасные и системные команды (удаление вне проекта, реестр, выключение ПК, отключение защиты и т.п.) блокируются ВСЕГДА. Галочки нет — перед действиями появится окно «Разрешить?»"><input type="checkbox" id="optCmd"> 🛡 разрешить обычные действия</label>
+      <button id="btnPhone" type="button" title="Продолжить эту беседу с телефона (Remote Control в приложении Claude). Здесь будет видно вживую.">📱 На телефон</button>
+      <button id="btnDonate" type="button" title="Поддержать создателя программы">☕ Поддержать</button>
+      <button id="btnSettings" type="button" title="Настройки: папка проектов, дополнительные инструменты">⚙</button>
+      <button id="btnNew" type="button">＋ Новый чат</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="col left">
+      <section class="panel">
+        <h2><span>НАШИ ЧАТЫ</span><i title="Разговоры из приложения Claude и из этой программы. Нажмите — чат откроется и продолжится здесь.">нажмите, чтобы продолжить</i></h2>
+        <input id="chatSearch" type="search" placeholder="🔍 поиск по чатам…" autocomplete="off">
+        <ul id="chats"><li class="none">загружаю…</li></ul>
+      </section>
+      <section class="panel">
+        <h2><span>СИСТЕМА</span><i>ноутбук</i></h2>
+        <div class="sys">
+          <div class="meter"><span>Процессор</span><div class="bar"><span id="mCpu"></span></div><b id="vCpu">0%</b></div>
+          <div class="meter"><span>Память</span><div class="bar"><span id="mRam"></span></div><b id="vRam">0%</b></div>
+          <div class="meter"><span id="diskLbl">Диск</span><div class="bar"><span id="mDisk"></span></div><b id="vDisk">0%</b></div>
+          <div class="sysline" id="sysLine">Claude Code · простаивает</div>
+        </div>
+      </section>
+      <section class="panel">
+        <h2><span>СТОРОЖ</span><i id="wdState" title="Нажмите — откроется весь журнал сторожа">—</i></h2>
+        <div class="wd" id="wdLog"><div class="wdl dim">сторож ещё ничего не записал</div></div>
+      </section>
+      <section class="panel">
+        <h2><span>ЛИМИТЫ · РАСХОД</span><i id="limUpd" title="Claude присылает цифры с каждым ответом">после ответа</i></h2>
+        <div class="tok lim">
+          <div class="lrow"><span>Сессия · 5 часов</span><b id="limS">—</b></div>
+          <div class="lbar"><i id="limSBar"></i></div><div class="lres" id="limSRes"></div>
+          <div class="lrow"><span>Неделя</span><b id="limW">—</b></div>
+          <div class="lbar"><i id="limWBar"></i></div><div class="lres" id="limWRes"></div>
+          <div class="lrow"><span>Модель сейчас</span><b id="tokModel">—</b></div>
+          <div class="lrow"><span>Контекст чата</span><b id="tokCtx">—</b></div>
+          <div class="stack" id="ctxStack"><span id="ctxBar"></span></div>
+          <div class="lrow"><span>Сегодня</span><b><span id="tokToday">0</span> отв. · <span id="tokHelped">0</span> помощникам</b></div>
+          <div hidden><b id="tokChat">0</b><b id="tokLimit"></b><div class="stack" id="tokStack"></div><div class="legend" id="tokLegend"></div></div>
+          <button id="btnUsage" type="button" class="usagebtn">Подробно на сайте Claude ↗</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="col center">
+      <div class="top">
+        <section class="panel">
+          <h2><span>КОД</span><i id="codeMode">редактор</i></h2>
+          <div class="tabs"><span class="file" id="codeFile">нет открытого файла</span><span class="badge" id="codeBadge">—</span></div>
+          <pre id="code"><div class="empty"><div class="cico">&lt;/&gt;</div>Здесь появится код,<br>который Claude читает и пишет.</div></pre>
+        </section>
+        <section class="panel stage">
+          <h2><span>НЕЙРОСЕТЬ РАЗГОВОРА</span><i>тянуть — вращать · колесо — зум · клик — тема</i></h2>
+          <div class="treebox"><canvas id="tree"></canvas>
+            <div id="pickbar" hidden>писать по теме <b id="pickName"></b>?<button id="pickOk">выбрать</button><button id="pickNo">×</button></div>
+          </div>
+          <div class="aibar"><span class="aidot"></span>Активность ИИ <b id="aiPct">0%</b><canvas id="aiEq"></canvas></div>
+        </section>
+      </div>
+      <section class="panel chat">
+        <h2><span>ЧАТ</span><i id="chatInfo">Enter — отправить, Shift+Enter — новая строка</i></h2>
+        <div id="hello" aria-hidden="true"><div class="globe"></div><div class="htxt"><b>GS<i>ASSISTANT</i>SI</b><span>Ваш AI-помощник нового поколения</span></div></div>
+        <div id="log"></div>
+        <div class="input">
+          <select id="responder" hidden title="Кто отвечает: Claude (умеет работать с файлами и командами) или бесплатная модель на вашем ПК (отвечает на вопросы)">
+            <option value="claude">Claude</option>
+          </select>
+          <button id="btnAttach" type="button" title="Прикрепить файл или картинку">📎</button><input id="attachPick" type="file" multiple hidden>
+          <textarea id="field" rows="1" placeholder="Напишите сообщение… (Ctrl+V — вставить картинку, файлы можно перетащить)"></textarea>
+          <button id="btnSend" type="button">➤ Отправить</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="col right">
+      <section class="panel" id="workPanel">
+        <h2><span class="wtab on" data-tab="term" title="Команды и действия Ассистента">РАБОЧЕЕ ОКНО</span><span class="wtab" data-tab="br" title="Что Ассистент видит во встроенном браузере (зелёная точка — сейчас пользуется)">БРАУЗЕР<b class="brdot" id="brDot" hidden></b></span><i id="brUrl">команды и действия</i></h2>
+        <canvas id="termOrb"></canvas>
+        <pre id="term"></pre>
+        <div class="brbox" id="brBox" hidden><img id="brImg" alt=""><div id="brNote">браузером сейчас не пользуются</div></div>
+      </section>
+      <section class="panel" id="musicPanel">
+        <h2><span>МУЗЫКА</span><i id="muWhat">для работы и отдыха</i></h2>
+        <div class="mubar"><button type="button" id="muPrev" title="Предыдущая">⏮</button><button type="button" id="muPlay" title="Включить / пауза">▶</button><button type="button" id="muNext" title="Следующая">⏭</button>
+          <span class="mutitle" id="muTitle">—</span><span class="muvol">🔊<input type="range" id="muVol" min="0" max="100" value="35" title="Громкость"></span></div>
+        <div class="muprog"><i id="muProg"></i></div>
+      </section>
+      <section class="panel">
+        <h2><span>КОМАНДА МОДЕЛЕЙ</span><i>Ассистент — главный, все связаны</i></h2>
+        <div class="teammode" id="teamMode">
+          <label class="tmc" title="Помощники на ноутбуке: без интернета, тексты никуда не уходят"><input type="checkbox" data-part="offline"><span>Офлайн</span></label>
+          <label class="tmc" title="Онлайн-помощники: ноутбук почти не нагружается (включено при каждом запуске)"><input type="checkbox" data-part="online"><span>Онлайн</span></label>
+          <label class="tmc" title="Все помощники одной цепочкой: сначала ноутбук, потом онлайн. Медленнее, зато тщательно"><input type="checkbox" data-part="all"><span>Все</span></label>
+          <button type="button" id="btnKeys" title="Ключи онлайн-помощников">🔑 Ключи</button>
+        </div>
+        <div class="teambox"><canvas id="team"></canvas></div>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="i18n/en.js"></script>
+<script src="i18n/uk.js"></script>
+<script src="i18n/tr.js"></script>
+<script src="i18n.js"></script>
+<script src="lang-init.js"></script>
+<script src="app.js"></script>
+<script src="orbita.js"></script>
+<script src="premium.js"></script>
+<script src="pult.js"></script>
+<script src="pyramid.js"></script>
+<script src="music.js"></script>
+<script src="lang-pick.js"></script>
+</body>
+</html>

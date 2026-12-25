@@ -1,0 +1,64 @@
+{
+  "name": "gsassistantsi",
+  "productName": "GSAssistantSI",
+  "version": "0.2.0",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://gssiai.com",
+  "description": "GSAssistantSI — ваш ИИ-помощник от GSSI (gssiai.com)",
+  "author": "GSSI (https://gssiai.com)",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "icon": "electron make-icon.js",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^39.8.10",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {},
+  "build": {
+    "appId": "com.gssi.gsassistantsi",
+    "productName": "GSAssistantSI",
+    "copyright": "© GSSI · gssiai.com",
+    "asar": false,
+    "files": [
+      "main.js",
+      "preload.js",
+      "approve-mcp.js",
+      "cloud.js",
+      "telegram.js",
+      "watchdog.js",
+      "make-icon.js",
+      "sys-probe.ps1",
+      "LICENSE",
+      "app/**",
+      "*.ico",
+      "*.png",
+      "!**/*.bak*",
+      "!data/**",
+      "!dist/**"
+    ],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "orbita.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "GSAssistantSI",
+      "artifactName": "GSAssistantSI-Setup-${version}.${ext}",
+      "installerIcon": "orbita.ico",
+      "uninstallerIcon": "orbita.ico",
+      "multiLanguageInstaller": true,
+      "displayLanguageSelector": true,
+      "installerLanguages": ["en_US", "ru_RU", "uk_UA", "tr_TR"],
+      "language": "1033"
+    }
+  }
+}

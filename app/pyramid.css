@@ -1,0 +1,69 @@
+/* «Пирамида моделей».
+   All rules are scoped to #pyrBox so the program is not touched. Rollback: remove <link pyramid.css> and <script pyramid.js>. */
+.teambox.pyr-on > canvas#team{display:none!important}
+#pyrBox{--bg:#0b0d26;--gold:#f5c542;--ink:#fff3d6;--dim:#b9b3c9;--go:#3df0a0;position:absolute;inset:0;display:flex;flex-direction:column;color:var(--ink);
+  font:14px/1.35 Rubik,"Manrope","Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% 30%,#1d2160,var(--bg) 70%);border-radius:10px;overflow:hidden;container-type:inline-size}
+#pyrBox *{box-sizing:border-box;min-width:0}
+#pyrBox button{font:inherit;color:inherit;cursor:pointer}
+#pyrBox :focus-visible{outline:3px solid #fff;outline-offset:2px}
+#pyrBox .b{min-height:28px;padding:0 10px;border-radius:10px;border:1.5px solid #9c7c2c;background:#14132b}
+#pyrBox .b:disabled{opacity:.4;cursor:default}
+#pyrBox #stage{position:relative;flex:1;min-height:0;overflow:hidden;padding:30px 6px 6px;cursor:grab;touch-action:none;user-select:none}
+#pyrBox #stage.drag,#pyrBox #stage.drag *{cursor:grabbing!important}
+#pyrBox #pyr{position:relative;transform-origin:0 0}
+#pyrBox #zoom{position:absolute;right:4px;top:4px;display:flex;gap:4px;z-index:5}
+#pyrBox #zoom .b{width:28px;padding:0;font-size:16px}
+#pyrBox .say{position:absolute;z-index:4;bottom:calc(100% - 8px);left:50%;translate:-50% 0;background:#fff;color:#17142e;font-size:12px;font-weight:500;padding:4px 9px;border-radius:10px;white-space:nowrap;pointer-events:none;text-shadow:none!important}
+#pyrBox .bit{position:absolute;left:50%;top:35%;pointer-events:none;font-size:16px;font-weight:700;z-index:3}
+#pyrBox #links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#pyrBox #links path{fill:none;stroke:var(--gold);stroke-width:1.2;opacity:.22}
+#pyrBox #links path.on{stroke:var(--go);stroke-width:3;opacity:1;stroke-dasharray:4 12;stroke-linecap:round;animation:pyrFlow .7s linear infinite}
+#pyrBox .row{position:relative;display:grid;margin:auto;z-index:1;column-gap:4px}
+#pyrBox .row + .row{margin-top:max(14px,4cqw)}
+#pyrBox .row::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:max(22px,6cqw);background:linear-gradient(#f9d768,#c8912a 9%,#4a3517 11%,#2a2036);border-radius:5px;box-shadow:0 8px 24px #0008}
+#pyrBox .m{position:relative;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:opacity .3s,filter .3s}
+#pyrBox .m svg{display:block;width:var(--s);height:var(--s);overflow:visible;margin-bottom:-.5cqw}
+#pyrBox .m b{height:max(22px,6cqw);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:500;font-size:clamp(9px,1.8cqw,14px);line-height:1.05;padding:3px 2px 0;overflow-wrap:normal;word-break:keep-all;hyphens:none}
+#pyrBox .m b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;align-content:center}
+#pyrBox .row:first-of-type b{font-size:clamp(11px,2.7cqw,20px);font-weight:700}
+#pyrBox .m.off{opacity:.38;filter:grayscale(1)}
+#pyrBox .m.sel b{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+#pyrBox .m.on b{color:var(--go)}
+#pyrBox .m.on svg{filter:drop-shadow(0 0 12px var(--go))}
+#pyrBox .m i{position:absolute;top:-6px;right:0;font-style:normal;font-size:11px;background:var(--go);color:#03251a;padding:1px 7px;border-radius:9px 9px 9px 2px;display:none;z-index:2;text-shadow:none!important}
+#pyrBox .m.on i{display:block}
+#pyrBox footer{display:flex;gap:6px;align-items:center;padding:4px 8px 6px}
+#pyrBox #info{flex:1 1 auto;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pyrBox #info strong{margin-right:6px;font-size:13px}
+#pyrBox .bob,#pyrBox .eye,#pyrBox .spin,#pyrBox .wag,#pyrBox .leg,#pyrBox .bar,#pyrBox .tw,#pyrBox .spout,#pyrBox .look{transform-box:fill-box}
+#pyrBox .bob{animation:pyrBob 2.6s ease-in-out infinite;animation-delay:var(--d)}
+#pyrBox .m.on .bob{animation:pyrHop .55s ease-in-out infinite}
+#pyrBox .eye{transform-origin:center;animation:pyrBlink 4.2s infinite;animation-delay:var(--d)}
+#pyrBox .spin{transform-origin:center;animation:pyrSpin 16s linear infinite}
+#pyrBox .m.on .spin{animation-duration:3s}
+#pyrBox .wag{animation:pyrWag 1.1s ease-in-out infinite alternate}
+#pyrBox .leg{transform-origin:top;animation:pyrLeg .5s ease-in-out infinite alternate}
+#pyrBox .leg.z{animation-direction:alternate-reverse}
+#pyrBox .bar{transform-origin:center;animation:pyrBar .8s ease-in-out infinite alternate}
+#pyrBox .tw{transform-origin:center;animation:pyrTw 1.6s ease-in-out infinite alternate}
+#pyrBox .spout{transform-origin:bottom;animation:pyrTw 1.1s ease-in-out infinite alternate}
+#pyrBox .look{animation:pyrLook 3.6s ease-in-out infinite}
+@keyframes pyrBob{50%{transform:translateY(-5px)}}
+@keyframes pyrHop{0%,100%{transform:scale(1.05,.95)}50%{transform:translateY(-14px)}}
+@keyframes pyrBlink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+@keyframes pyrSpin{to{transform:rotate(360deg)}}
+@keyframes pyrWag{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+@keyframes pyrLeg{from{transform:scaleY(1)}to{transform:scaleY(.65)}}
+@keyframes pyrBar{from{transform:scaleY(.55)}to{transform:scaleY(1.1)}}
+@keyframes pyrTw{from{transform:scale(.5);opacity:.5}to{transform:scale(1.1);opacity:1}}
+@keyframes pyrLook{0%,20%,100%{transform:translateX(-4px)}50%,70%{transform:translateX(5px)}}
+@keyframes pyrFlow{to{stroke-dashoffset:-16}}
+@media(prefers-reduced-motion:reduce){#pyrBox *,#pyrBox *::after{animation:none!important;transition:none!important}}
+
+/* the whip */
+#pyrBox svg.whip{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6;overflow:visible}
+#pyrBox svg.whip path{fill:none;stroke:#8b5a2b;stroke-width:3.5;stroke-linecap:round;filter:drop-shadow(0 0 3px #ffcf7a)}
+#pyrBox .crack{position:absolute;left:50%;top:10%;translate:-50% 0;z-index:7;pointer-events:none;font:800 15px Rubik,"Manrope",sans-serif;color:#fff2a8;text-shadow:0 0 8px #ff7a1a,0 2px 0 #b8400a!important;animation:pyrCrack .7s ease-out forwards}
+@keyframes pyrCrack{0%{transform:scale(.3) rotate(-12deg);opacity:1}40%{transform:scale(1.4) rotate(6deg)}100%{transform:scale(1) translateY(-14px);opacity:0}}
+#pyrBox svg.whip line.handle{stroke:#5a3418;stroke-width:6;stroke-linecap:round}
+#pyrBox svg.whip path{stroke-width:3}

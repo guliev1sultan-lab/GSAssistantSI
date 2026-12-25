@@ -2,7 +2,7 @@
 
 # GSAssistantSI
 
-**Your AI command center for Windows — free.**
+**Your AI command center for Windows: free, with open source code.**
 A beautiful desktop window around Claude Code: chat, code, live workspace and a team of free AI helpers in one place.
 
 [**⬇ Download for Windows**](https://github.com/guliev1sultan-lab/GSAssistantSI/releases/latest) &nbsp;·&nbsp; [Website](https://gssiai.com) &nbsp;·&nbsp; English · Русский · Українська · Türkçe
@@ -15,7 +15,7 @@ A beautiful desktop window around Claude Code: chat, code, live workspace and a 
 
 [![Watch the 1-minute demo](docs/demo-video.jpg)](https://github.com/guliev1sultan-lab/GSAssistantSI/releases/download/v0.1.0/GSAssistantSI-demo.mp4)
 
-*A 56-second demo: a café owner asks for a website and gets it in a couple of minutes. The people and the café in the demo are fictional.*
+*A 56-second demo of version 0.1: a café owner asks for a website and gets it in a couple of minutes. The people and the café in the demo are fictional.*
 
 ## What it does
 
@@ -24,7 +24,8 @@ A beautiful desktop window around Claude Code: chat, code, live workspace and a 
 - **Results right in the chat.** Websites, pages and mock-ups open next to the chat — switch between desktop and phone view.
 - **Free helpers save your limits.** Add your own free keys (Groq, Gemini, Cloudflare) and light tasks go to free models; Claude checks the result.
 - **Projects stay tidy.** Every topic gets its own folder in your Documents — the assistant finds it or creates a new one.
-- **Optional extras:** your own Telegram bot (write to your computer from the phone), a built-in browser, models that run on your own PC (Ollama), picture → 3D model (TripoSR), a YouTube panel for music while you work.
+- **Optional extras:** your own Telegram bot (write to your computer from the phone), a built-in browser, models that run on your own PC (Ollama), picture → 3D model (TripoSR).
+- **Computer panel, model pyramid, music.** Live CPU, GPU, memory and internet numbers, a pyramid of all your AI models, and a small player for your own music.
 - **Shows your limits:** session and weekly Claude usage, updated after every reply.
 - **4 languages:** English, Русский, Українська, Türkçe — chosen on first start, changeable any time with the 🌐 button.
 
@@ -37,7 +38,7 @@ A beautiful desktop window around Claude Code: chat, code, live workspace and a 
 ## Getting started
 
 1. **Install Claude Code** (by Anthropic) from [claude.com/claude-code](https://claude.com/claude-code). You need a Claude account with a plan that includes Claude Code.
-2. **Download** `GSAssistantSI-Setup-0.1.0.exe` from [Releases](https://github.com/guliev1sultan-lab/GSAssistantSI/releases/latest) and run it. You can choose the install folder.
+2. **Download** `GSAssistantSI-Setup-0.2.0.exe` from [Releases](https://github.com/guliev1sultan-lab/GSAssistantSI/releases/latest) and run it. You can choose the install folder.
 3. **Choose your language** and **sign in to Claude** once — the app opens the sign-in page for you.
 4. **Write your first task.** That's it.
 
@@ -62,17 +63,21 @@ A beautiful desktop window around Claude Code: chat, code, live workspace and a 
 - **Dangerous commands are always blocked** — wiping disks or whole drives, the registry, system services and user accounts, turning off Windows protection or the firewall, shutting down the PC, running code downloaded from the internet — even when "allow routine actions" is on.
 - The assistant never enters passwords, card or passport data and never pays for anything.
 
+## Change it as you like
+
+The full source code is here. Fork it, change the look, add your own tools, and credit GSSI (see [License](#license)). How to run and build it: [BUILD.md](BUILD.md).
+
 ## Support the project
 
 GSAssistantSI is free. If it helps you, you can say thanks with the **☕ Support** button in the app (USDT, BNB Smart Chain / BEP20).
 
 ## About
 
-Made by **[GSSI](https://gssiai.com)** — AI assistants, websites and apps.
+Made by **[GSSI](https://gssiai.com)** — AI assistants, websites, apps, game mods and 3D models.
 Questions and ideas: open an [issue](https://github.com/guliev1sultan-lab/GSAssistantSI/issues).
 
 ## License
 
-GSAssistantSI is **free to use** (freeware). The source code is not published. See [LICENSE](LICENSE.md).
+Use, change and share it freely, with one condition: name GSSI as the original co-author, visibly, in your app and on its page: **"Based on GSAssistantSI by GSSI (https://gssiai.com)"**. Full text: [LICENSE](LICENSE).
 
-<sub>Claude and Claude Code are products and trademarks of Anthropic. GSAssistantSI is an independent app by GSSI and is not affiliated with or endorsed by Anthropic. Telegram, YouTube, Groq, Gemini and Cloudflare are trademarks of their owners.</sub>
+<sub>Claude and Claude Code are products and trademarks of Anthropic. GSAssistantSI is an independent app by GSSI and is not affiliated with or endorsed by Anthropic. Telegram, Groq, Gemini, Cloudflare and other names are trademarks of their owners; the figures in the model pyramid are our own drawings.</sub>
