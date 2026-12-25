@@ -78,6 +78,10 @@ Questions and ideas: open an [issue](https://github.com/guliev1sultan-lab/GSAssi
 
 ## License
 
-Use, change and share it freely, with one condition: name GSSI as the original co-author, visibly, in your app and on its page: **"Based on GSAssistantSI by GSSI (https://gssiai.com)"**. Full text: [LICENSE](LICENSE).
+You may use, change, share and even sell your own version. **One condition is required:** name GSSI as the original co-author with this text:
+
+> Based on GSAssistantSI. Original co-author: GSSI (https://gssiai.com)
+
+It must be visible inside the app, in the README and on every page where your version is offered. Without this credit the license ends, and further use or distribution is copyright infringement. Full terms: [LICENSE](LICENSE).
 
 <sub>Claude and Claude Code are products and trademarks of Anthropic. GSAssistantSI is an independent app by GSSI and is not affiliated with or endorsed by Anthropic. Telegram, Groq, Gemini, Cloudflare and other names are trademarks of their owners; the figures in the model pyramid are our own drawings.</sub>

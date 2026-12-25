@@ -12,14 +12,33 @@ furnished to do so, subject to the following conditions:
 1. The above copyright notice and this permission notice shall be included in
    all copies or substantial portions of the Software.
 
-2. Visible credit. Any published or distributed copy, modified version or
-   product based on the Software must name GSSI as the original co-author,
-   both in the app itself (for example in the header or the "About" section)
-   and on its download or project page, with this text or a translation of it:
+2. Visible credit (required). Anyone who publishes, distributes, sells or
+   offers online a copy of the Software, a modified version of it, or a
+   product that contains a substantial portion of it, must name GSSI as the
+   original co-author with this exact text (or an accurate translation):
 
-       Based on GSAssistantSI by GSSI (https://gssiai.com)
+       Based on GSAssistantSI. Original co-author: GSSI (https://gssiai.com)
 
-   The credit must not suggest that GSSI made or endorses the changes.
+   The text must be easy to read and must appear in ALL of these places:
+     a) inside the app, in the main window or in its "About" or "Settings"
+        section;
+     b) in the README or other main documentation, if there is any;
+     c) on every page where the product is offered for download, use or sale.
+
+   The credit must not be removed, hidden or changed, and must not suggest
+   that GSSI made or endorses the changes. Private use without publishing or
+   distributing does not require the credit.
+
+3. Termination. The permissions above are granted only while conditions 1 and
+   2 are met. If they are not met, this license ends automatically for that
+   person or company, and any further copying, modification or distribution is
+   copyright infringement. The license is restored if the violation is fully
+   corrected within 14 days of the first notice from GSSI.
+
+4. Legal remedies. GSSI reserves all rights and remedies available under
+   applicable law for a violation of this license, including claims to stop
+   the distribution, to remove the infringing copies and to compensate
+   damages.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
