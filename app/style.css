@@ -209,10 +209,8 @@ kbd{font-family:var(--mono);font-size:10px;opacity:.6;margin-left:4px}
 .teammode button{font-size:10.5px;padding:2px 8px}
 .teammode button.on{background:var(--accent);border-color:var(--accent);color:#05070c}
 .teammode #btnKeys{margin-left:auto}
-#keys,#donate{position:fixed;inset:0;z-index:7;background:rgba(4,7,11,.7);display:flex;align-items:center;justify-content:center}
-#keys[hidden],#donate[hidden]{display:none}
-#donate .keyrow input{flex:1;min-width:0;font-family:"JetBrains Mono",monospace;font-size:12px}
-#donate a{color:var(--accent);cursor:pointer}
+#keys{position:fixed;inset:0;z-index:7;background:rgba(4,7,11,.7);display:flex;align-items:center;justify-content:center}
+#keys[hidden]{display:none}
 .keysbox{max-height:90vh;overflow:auto}
 .keyrow{display:grid;grid-template-columns:1fr auto;gap:6px;margin:0 0 12px;border-top:1px solid var(--line);padding-top:8px}
 .keyrow i{font-style:normal;font-weight:400;font-size:11px;color:var(--dim);margin-left:8px}
@@ -416,7 +414,7 @@ header{gap:14px}
 
 /* Arabic (right-to-left): the layout mirrors by itself (dir="rtl" on <html>); code, paths and logs stay left-to-right */
 html.rtl body{font-family:Manrope,"Segoe UI","Tahoma",sans-serif}
-html.rtl #code, html.rtl pre, html.rtl code, html.rtl input[type="text"]#donateAddr{direction:ltr;text-align:left}
+html.rtl #code, html.rtl pre, html.rtl code{direction:ltr;text-align:left}
 /* logs: every line picks its own direction (Arabic lines right-to-left, paths and commands left-to-right) */
 html.rtl #term, html.rtl #term *, html.rtl .wd *, html.rtl #log pre{unicode-bidi:plaintext}
 html.rtl .madeby{margin-right:0;margin-left:6px}

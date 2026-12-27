@@ -2,7 +2,7 @@
 
 GSAssistantSI is a free Windows desktop app by the company GSSI (gssiai.com): a futuristic "AI command center" window around Claude Code.
 The user chats with an AI assistant; the window shows a chat, a computer panel, a code panel, a workspace (live command log),
-a 3D "model team" pyramid of free helper models, limits/usage, a watchdog log, a Telegram bot, a music player, settings, a donate window.
+a 3D "model team" pyramid of free helper models, limits/usage, a watchdog log, a Telegram bot, a music player, settings.
 Audience: ordinary people and small business owners, not programmers. Tone: short, friendly, clear, modern UI language.
 
 ## Input / output
@@ -17,7 +17,7 @@ Audience: ordinary people and small business owners, not programmers. Tone: shor
 3. Keep leading/trailing spaces, line breaks (`\n`) and leading symbols/emoji (`⚠️`, `✓`, `▶`, `•`, `🔑`…) as in the source.
 4. Lines like `папка проектов ........ {n}` are a boot log: keep the dot padding so the values line up (pad with dots to a similar width).
 5. Keep in Latin/as is: GSAssistantSI, GSSI, gssiai.com, Claude, Claude Code, Anthropic, Telegram, YouTube, Groq, Gemini, Cloudflare, Cloudflare Pages,
-   Ollama, TripoSR, Antigravity, Playwright, Blender, FLUX, USDT, BEP20, BNB Smart Chain, Windows, PowerShell, npm, file names, paths, commands, URLs.
+   Ollama, TripoSR, Antigravity, Playwright, Blender, FLUX, Windows, PowerShell, npm, file names, paths, commands, URLs.
 6. Units: «с» = seconds, «мин» = minutes, «ч» = hours, «к» after a number = thousands (e.g. 12к → 12k), «шт.» = pieces/items, «отв.» = answers.
 7. Short UI labels stay short (buttons, panel titles). Panel titles in CAPS stay in CAPS (for Arabic: no caps — just the words).
 8. Glossary (use consistently):

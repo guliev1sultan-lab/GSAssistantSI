@@ -62,18 +62,6 @@
     <div class="authrow"><button id="keysClose" type="button">Закрыть</button></div>
   </div>
 </div>
-<div id="donate" hidden>
-  <div class="authbox">
-    <h1>☕ Поддержать создателя</h1>
-    <p class="small">Программа бесплатная. Если она вам помогла — можно поддержать автора криптовалютой. Это по желанию.</p>
-    <p class="small"><b>Монета:</b> USDT &nbsp; · &nbsp; <b>Сеть:</b> BNB Smart Chain (BEP20)</p>
-    <p class="small" style="color:#ff8a6a"><b>Важно:</b> отправляйте только <b>USDT в сети BEP20</b> — иначе деньги потеряются.</p>
-    <div class="keyrow"><input id="donateAddr" type="text" readonly value="0x6158253d2d8a00c463d90a9d6e13a2c86370ec64" spellcheck="false"><button type="button" id="donateCopy" class="save">Копировать</button></div>
-    <p class="small" id="donateMsg"></p>
-    <p class="small">Спасибо! Сделано <b>GSSI</b> · <a href="#" id="donateSite">gssiai.com</a></p>
-    <div class="authrow"><button id="donateClose" type="button">Закрыть</button></div>
-  </div>
-</div>
 <div id="auth" hidden>
   <div class="authbox">
     <h1>Вход в Claude</h1>
@@ -106,7 +94,6 @@
       <a id="madeBy" class="madeby" href="#" title="Открыть сайт gssiai.com">Сделано <b>GSSI</b> · gssiai.com</a>
       <label class="toggle allowall" title="Галочка стоит — GSAssistantSI делает обычную работу сам (команды, файлы, интернет), без окна «Разрешить?». Опасные и системные команды (удаление вне проекта, реестр, выключение ПК, отключение защиты и т.п.) блокируются ВСЕГДА. Галочки нет — перед действиями появится окно «Разрешить?»"><input type="checkbox" id="optCmd"> 🛡 разрешить обычные действия</label>
       <button id="btnPhone" type="button" title="Продолжить эту беседу с телефона (Remote Control в приложении Claude). Здесь будет видно вживую.">📱 На телефон</button>
-      <button id="btnDonate" type="button" title="Поддержать создателя программы">☕ Поддержать</button>
       <button id="btnSettings" type="button" title="Настройки: папка проектов, дополнительные инструменты">⚙</button>
       <button id="btnNew" type="button">＋ Новый чат</button>
     </div>

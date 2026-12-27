@@ -40,7 +40,7 @@ A beautiful desktop window around Claude Code: chat, code, live workspace and a 
 ## Getting started
 
 1. **Install Claude Code** (by Anthropic) from [claude.com/claude-code](https://claude.com/claude-code). You need a Claude account with a plan that includes Claude Code.
-2. **Download** `GSAssistantSI-Setup-0.2.0.exe` from [Releases](https://github.com/guliev1sultan-lab/GSAssistantSI/releases/latest) and run it. You can choose the install folder.
+2. **Download** the latest `GSAssistantSI-Setup` file (.exe) from [Releases](https://github.com/guliev1sultan-lab/GSAssistantSI/releases/latest) and run it. You can choose the install folder.
 3. **Choose your language** and **sign in to Claude** once — the app opens the sign-in page for you.
 4. **Write your first task.** That's it.
 
@@ -69,9 +69,6 @@ A beautiful desktop window around Claude Code: chat, code, live workspace and a 
 
 The full source code is here. Fork it, change the look, add your own tools, and credit GSSI (see [License](#license)). How to run and build it: [BUILD.md](BUILD.md).
 
-## Support the project
-
-GSAssistantSI is free. If it helps you, you can say thanks with the **☕ Support** button in the app (USDT, BNB Smart Chain / BEP20).
 
 ## About
 

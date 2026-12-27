@@ -794,15 +794,7 @@ function newChatView(folder){
 }
 $('btnNew').onclick = () => newChat();
 if ($('btnSettings')) $('btnSettings').onclick = () => window.si.openSettings();
-// кнопка «☕ Поддержать» — крипто-кошелёк автора (USDT BEP20)
-if ($('btnDonate')) $('btnDonate').onclick = () => { $('donate').hidden = false; };
-if ($('donateClose')) $('donateClose').onclick = () => { $('donate').hidden = true; };
-if ($('donateCopy')) $('donateCopy').onclick = async () => {
-  try { await navigator.clipboard.writeText($('donateAddr').value); $('donateMsg').textContent = tt('✓ Адрес скопирован'); }
-  catch { $('donateAddr').select(); document.execCommand('copy'); $('donateMsg').textContent = tt('✓ Адрес скопирован'); }
-};
 if ($('madeBy')) $('madeBy').onclick = e => { e.preventDefault(); window.si.openGssi(); };
-if ($('donateSite')) $('donateSite').onclick = e => { e.preventDefault(); window.si.openGssi(); };
 let searchT = null;
 if ($('chatSearch')) $('chatSearch').addEventListener('input', () => { clearTimeout(searchT); searchT = setTimeout(loadChats, 250); });
 // hand the conversation to the phone (Remote Control) and watch it here; press again to take it back
